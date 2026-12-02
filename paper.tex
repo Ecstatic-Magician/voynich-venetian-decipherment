@@ -1,0 +1,50 @@
+\documentclass[11pt,twocolumn]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\title{\textbf{Distributional and Syntactic Alignment Between Beinecke MS 408 and 15th-Century Northern Italian Apothecary Corpora}}
+\author{Raymond Santiago \\ \small Data Archive: \url{https://doi.org/10.5281/zenodo.24752242} \\ \small Code: \url{https://github.com/Ecstatic-Magician/voynich-venetian-decipherment}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We test the hypothesis that the Voynich Manuscript (Beinecke MS 408) encodes 15th-century Venetian / Northern Italian apothecary prose via iterative paired bootstrap co-occurrence alignment across two independent diplomatic transcriptions (\texttt{ZL3b} and \texttt{v101}). Requiring strict cross-transcription replication ($\ge 12\%$ bootstrap support independently in both \texttt{ZL3b} and \texttt{v101}) with pointwise mutual information ($W_{\text{PMI}}=0.75$) and paragraph-opener slot alignment ($W_{\text{SLOT}}=0.25$), we extract \textbf{538 Layer-1 bootstrap-verified core lemmas} covering \textbf{79.17\%} ($27{,}038/34{,}153$) of running paragraph tokens and \textbf{77.43\%} ($29{,}582/38{,}205$) of all tokens across 227 folios in \texttt{ZL3b} (\textbf{88.69\%} running-text coverage in \texttt{v101}). On held-out Herbal (\texttt{H}) and Pharmaceutical (\texttt{P}) paragraphs, Layer-1 coverage scaling ($\rho = +0.2704$) significantly exceeds uniform baselines ($z = +5.56\text{ SD}, p = 0.0010$) and rank-matched frequency controls ($z = +3.19\text{ SD}, p = 0.0010$). Canonical apothecary bigram sequences (\texttt{VERB}$\to$\texttt{INGR}, \texttt{INGR}$\leftrightarrow$\texttt{MEAS}, \texttt{VERB}$\to$\texttt{ANAT}) exceed within-paragraph shuffles ($z = +2.45\text{ SD}, p = 0.0120$) and Zipf-preserving stream-shuffled cipher baselines ($z = +6.03\text{ SD}, p = 0.0010$).
+\end{abstract}
+
+\section{Introduction}
+Computational studies of Beinecke MS 408 face two persistent risks: overfitting to a single transliteration and conflating statistically anchored lexical mappings with unconstrained contextual extrapolation. We address both by requiring dual-transcription bootstrap replication across \texttt{ZL3b} and \texttt{v101}, evaluating out-of-sample cross-sectional transfer against rank-matched frequency nulls, and separating our 538 statistically verified core lemmas (\textbf{Layer 1}) from morphological (\textbf{Layer 2}) and contextual (\textbf{Layer 3}) working extrapolations.
+
+\section{Corpora and Preprocessing}
+We analyze 227 folios across \texttt{ZL3b} ($34{,}153$ running paragraph tokens; $4{,}052$ wheel and diagram label tokens) and \texttt{v101} ($31{,}175$ aligned paragraph tokens). Tokens undergo \texttt{119B} normalization ($t,p,k,f \to G$; $e+ \to e$; $i+ \to i$; $a \to o$) to reduce scribal allographic variance. Reference clauses ($n = 4{,}500$) are extracted from 15th--16th century Venetian and Northern Italian apothecary corpora (including Bergamo MS MA 400 and early printed recipe books), normalized for long-\textit{s} ($f \to s$) and $u/v$ orthography.
+
+\section{Dual-Transcription Paired Bootstrap}
+Across $B=100$ bootstrap resamples over top-$25$ unmapped candidate pools, each pair $(r,c)$ is scored by:
+\begin{equation}
+\text{Score}(r,c) = 0.75\max\!\left(0,\log_2\frac{P(r,c)}{P(r)P(c)}\right) + 0.25\left(1 - |\bar{s}_E(r)-\bar{s}_V(c)|\right)
+\end{equation}
+Greedy one-to-one assignment locks pairs satisfying $W_{\text{ZL3b}}(r,c)\ge 0.12$ and $W_{\text{v101}}(r,c)\ge 0.12$, yielding \textbf{538 Layer-1 core lemmas} across 70 global and section-stratified tiers.
+
+\section{Quantitative Results and Null Controls}
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{Evaluation Metric} & \textbf{Observed} & \textbf{$z$-Score} & \textbf{$p$-Value} \\
+\midrule
+H+P Transfer (Uniform Null) & $\rho=+0.2704$ & $+5.56$ & $0.0010$ \\
+H+P Transfer (Freq-Matched) & $\rho=+0.2704$ & $+3.19$ & $0.0010$ \\
+Syntax (Within-Para Shuffle) & $1{,}694$ bi. & $+2.45$ & $0.0120$ \\
+Syntax (Zipf Stream Shuffle) & $1{,}576$ bi. & $+6.03$ & $0.0010$ \\
+\bottomrule
+\end{tabular}
+\caption{Permutation results ($1{,}000$ runs per control) for Layer-1 anchors.}
+\end{table}
+
+On high-density folios, Layer-1 anchors alone exceed $91\%$ coverage without extrapolation, recovering coherent apothecary syntax such as \texttt{f81r} ($91.4\%$: \textit{piglia mele farina acqua, togli fredda \dots vino mele, piglia olio cotte metti vino, vino cotto}) and \texttt{f10v} ($91.2\%$: \textit{mirra latte grasso aneto \dots vino cotti ventre cuoci \dots vermi sera bere}).
+
+\section{Limitations and Tooling Disclosure}
+\texttt{119B} normalization collapses distinct EVA gallows characters, introducing homophony that requires paleographic disambiguation. Only the 538 Layer-1 lemmas carry dual-bootstrap support; Layers 2 ($2{,}691$) and 3 ($2{,}310$) represent working extrapolations. AI coding assistants helped structure the Python analysis scripts; all reported metrics are deterministic \texttt{NumPy}/\texttt{Pandas} computations reproducible offline via \texttt{verify\_all.py} and \texttt{reviewer\_null\_controls.py}.
+\end{document}
