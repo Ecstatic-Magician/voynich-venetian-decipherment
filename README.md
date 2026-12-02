@@ -16,3 +16,7 @@ This repository contains the complete statistical, morphological, and parallel-t
 pip install numpy pandas
 python verify_all.py
 ```
+
+## Tooling & Reproducibility Disclosure
+- **Zenodo DOI:** [10.5281/zenodo.24752242](https://doi.org)
+- All statistical metrics, bootstrap alignments, and permutation tests are deterministic Python (`NumPy` / `Pandas`) computations verifiable offline via `python verify_all.py` using the transcriptions in `data/`. AI coding assistants were used to help write the Python analysis and formatting scripts.

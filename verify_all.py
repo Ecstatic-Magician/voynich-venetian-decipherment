@@ -1,11 +1,11 @@
-import collections, re
+import collections, os, re
 from collections import Counter
 import numpy as np
 import pandas as pd
 
-ZL3B_PATH = r"vms_extracted\vms\voynich_lab\lrozanova\voynich-units\data\voynich-units\ZL3b.txt"
-V101_PATH = r"vms_extracted\vms\voynich_lab\lrozanova\voynich-units\data\v101\voyn_101.txt"
-MAP_PATH  = r"vms_extracted\vms\voynich_lab\vms\folio_quire_scribe_map.csv"
+ZL3B_PATH = os.path.join("data", "ZL3b.txt")
+V101_PATH = os.path.join("data", "voyn_101.txt")
+MAP_PATH  = os.path.join("data", "folio_quire_scribe_map.csv")
 DICT_PATH = "voynich_venetian_dictionary_master_all_tokens.csv"
 
 def norm_119b(tok):
